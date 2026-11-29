@@ -3,6 +3,7 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
         google()
+        mavenLocal()
 
         maven(uri(rootDir.resolve("./offline-repository")))
     }

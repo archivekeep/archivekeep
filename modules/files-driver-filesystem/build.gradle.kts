@@ -44,10 +44,7 @@ kotlin {
     sourceSets {
         val commonMain by getting {
             proto {
-                builtin("java") {
-                    option("lite")
-                    wireToNothing()
-                }
+                builtin("java") { option("lite") }
             }
 
             dependencies {
@@ -68,10 +65,8 @@ kotlin {
             }
         }
         val androidMain by getting {
-            kotlin.srcDir("${layout.buildDirectory.get()}/generated/sources/kotlinx-protobuf-protoc/commonMain/java")
         }
         val desktopMain by getting {
-            kotlin.srcDir("${layout.buildDirectory.get()}/generated/sources/kotlinx-protobuf-protoc/commonMain/java")
         }
         val desktopTest by getting {
             dependencies {
@@ -103,12 +98,4 @@ tasks.configureEach {
         dependsOn("generateCommonMainProtoDescriptorSet")
         dependsOn("generateCommonMainProto")
     }
-}
-
-tasks.named<JavaCompile>("compileDesktopMainJava") {
-    dependsOn("generateCommonMainProto")
-    source(
-        layout.buildDirectory.dir("generated/sources/kotlinx-protobuf-protoc/commonMain/java"),
-    )
-    classpath += configurations.getByName("desktopCompileClasspath")
 }
