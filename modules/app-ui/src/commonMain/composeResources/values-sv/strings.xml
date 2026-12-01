@@ -277,10 +277,10 @@
     <string name="dialog_cleanup_removed">Tog bort %1$s av %2$s</string>
     <string name="dialog_reindex_title">Uppdatera lokalt index</string>
     <string name="dialog_reindex_reindexed">Byggde om index för %1$s av %2$s</string>
-    <string name="dialog_verify_title">Kontrollera innehåll</string>
+    <string name="dialog_verify_title">Verifiera innehåll</string>
     <string name="dialog_verify_info">Dina filer kan ha ändrats eller skadats med tiden, även om allt verkar fungera som det ska – till exempel på grund av obemärkta diskfel (datakorruption) eller skadlig programvara. Kontrollen jämför varje fil med dess sparade fingeravtryck så att du kan upptäcka skador i tid.</string>
     <string name="dialog_verify_files_to_check">Kontrollerar %1$s filer</string>
-    <string name="dialog_verify_verified">Kontrollerade %1$s av %2$s</string>
+    <string name="dialog_verify_verified">Verifierade %1$s av %2$s</string>
     <string name="dialog_verify_failed">%1$s av %2$s misslyckades</string>
     <string name="procedure_execute_verify">Starta verifiering</string>
     <string name="dialog_index_update_title">Uppdatera lokalt index</string>
