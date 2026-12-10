@@ -85,4 +85,15 @@
     <string name="byte_unit_kb">KB</string>
     <string name="byte_unit_b">B</string>
     <string name="index_unindexed">indekseerimata</string>
+    <string name="home_section_external_storages">Välised andmeruumid</string>
+    <string name="home_association_banner_title">Seo oma kohalikud ja välised andmehoidlad</string>
+    <string name="home_association_banner_no_association_state">Ühtegi andmehoidlat pole veel seotud.</string>
+    <string name="common_update_index">Uuenda indeksit</string>
+    <string name="common_unassociate">Eemalda seos</string>
+    <string name="common_cleanup_deleted_files">Eemalda kustutatud failid</string>
+    <string name="common_reindex_changed_files">Indekseeri muutunud failid uuesti</string>
+    <string name="home_section_local_archives">Kohalikud arhiivid</string>
+    <string name="home_section_external_archives">Välised arhiivid</string>
+    <string name="onboarding_intro_title">Tere tulemast, see on ArchiveKeep</string>
+    <string name="onboarding_page_count_label">Leht %1$d / %2$d</string>
 </resources>
