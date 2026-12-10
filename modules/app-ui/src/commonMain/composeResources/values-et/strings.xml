@@ -96,4 +96,18 @@
     <string name="home_section_external_archives">Välised arhiivid</string>
     <string name="onboarding_intro_title">Tere tulemast, see on ArchiveKeep</string>
     <string name="onboarding_page_count_label">Leht %1$d / %2$d</string>
+    <string name="sync_relocation_allowed">Lubatud</string>
+    <string name="sync_relocation_disabled">Pole kasutusel</string>
+    <string name="dialog_add_repo_preparing">Valmistan ette…</string>
+    <string name="common_reindex">Indekseeri uuesti</string>
+    <string name="dialog_repo_details_size">Suurus</string>
+    <string name="settings_preset">Eelseadistus</string>
+    <string name="settings_demo">Demo</string>
+    <string name="googledrive_retry">Proovi uuesti</string>
+    <string name="repository_row_storage_content_description">Andmeruum</string>
+    <string name="dialog_repo_details_files">Failid</string>
+    <string name="dialog_repo_details_storage">Andmeruum</string>
+    <string name="dialog_repo_details_type">Tüüp</string>
+    <string name="dialog_repo_details_name">Nimi</string>
+    <string name="dialog_add_remote_tab_other">Muu</string>
 </resources>
