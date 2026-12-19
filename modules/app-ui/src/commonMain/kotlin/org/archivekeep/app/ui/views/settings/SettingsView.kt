@@ -12,7 +12,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import org.archivekeep.app.ui.components.designsystem.layout.views.ViewScrollableContainer
 import org.archivekeep.app.ui.components.designsystem.theme.CColors
+import org.archivekeep.app.ui.components.feature.DeviceNameSetting
 import org.archivekeep.app.ui.components.feature.demo.PresetSettings
+import org.archivekeep.app.ui.enableUnfinishedFeatures
 import org.archivekeep.app.ui.views.View
 import org.archivekeep.ui.resources.Res
 import org.archivekeep.ui.resources.settings_title
@@ -37,7 +39,10 @@ class SettingsView : View<String> {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(stringResource(Res.string.settings_title), style = MaterialTheme.typography.titleLarge)
-                    PresetSettings()
+                    DeviceNameSetting()
+                    if(enableUnfinishedFeatures) {
+                        PresetSettings()
+                    }
                 }
             }
         }

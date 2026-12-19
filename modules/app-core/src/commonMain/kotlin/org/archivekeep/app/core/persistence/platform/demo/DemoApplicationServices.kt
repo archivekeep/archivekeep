@@ -16,8 +16,11 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.archivekeep.app.core.domain.CoreApplicationServiceScope
 import org.archivekeep.app.core.domain.CoreApplicationServicesGraph
+import org.archivekeep.app.core.domain.device.DeviceNameSuggestion
 import org.archivekeep.app.core.domain.storages.StorageDriver
 import org.archivekeep.app.core.persistence.credentials.WalletPO
+import org.archivekeep.app.core.persistence.device.DeviceInformationProfileStore
+import org.archivekeep.app.core.persistence.device.InMemoryDeviceInformationProfileStore
 import org.archivekeep.app.core.persistence.drivers.filesystem.FileStores
 import org.archivekeep.app.core.persistence.drivers.filesystem.MountedFileSystem
 import org.archivekeep.app.core.persistence.drivers.googledrive.GoogleDriveAuthProvider
@@ -113,6 +116,13 @@ interface DemoApplicationServices : CoreApplicationServicesGraph {
     @Provides
     @SingleIn(AppScope::class)
     fun repositoryMetadataMemory(): MemorizedRepositoryMetadataRepository = InMemoryMemorizedRepositoryMetadataRepository()
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun deviceInformationProfileStore(): DeviceInformationProfileStore = InMemoryDeviceInformationProfileStore()
+
+    @Provides
+    fun deviceNameSuggestion(): DeviceNameSuggestion = DeviceNameSuggestion { "Demo device" }
 
     @Provides
     @SingleIn(AppScope::class)

@@ -113,6 +113,10 @@
     <string name="home_section_local_archives">Local archives</string>
     <string name="home_section_external_archives">External archives</string>
     <string name="home_section_external_storages">External storages</string>
+    <string name="device_name">Device name</string>
+    <string name="device_name_explanation">This name is stored on this machine and shared through repositories to other devices for identification of actions performed on them.</string>
+    <string name="device_name_invalid">Enter a name of 1–64 characters.</string>
+    <string name="device_name_update_failed">Could not save device name: %1$s</string>
 
     <!-- Association Banner -->
     <string name="home_association_banner_title">Link your local and remote repositories</string>
@@ -175,6 +179,7 @@
     <string name="main_menu">Main menu</string>
     <string name="main_menu_add_file_repository">Add file repository …</string>
     <string name="main_menu_add_remote_repository">Add remote repository …</string>
+    <string name="main_menu_settings">Settings …</string>
 
     <!-- ==================== STORAGE DROPDOWN ==================== -->
 

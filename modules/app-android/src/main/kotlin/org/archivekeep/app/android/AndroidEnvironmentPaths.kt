@@ -12,4 +12,6 @@ class AndroidEnvironmentPaths(
     fun getRepositoryMetadataMemoryDatastoreFile() = dataDir.resolve("repository_metadata_memory.preferences_pb")
 
     fun getRepositoryIndexMemoryDatastoreFile() = dataDir.resolve("repository_index_memory.preferences_pb")
+
+    fun getConfigurationDatastoreFile() = dataDir.resolve("configuration.preferences_pb")
 }

@@ -32,6 +32,7 @@ import org.archivekeep.files.api.exceptions.NotRegularFilePath
 import org.archivekeep.files.api.repository.ArchiveFileInfo
 import org.archivekeep.files.api.repository.LocalRepo
 import org.archivekeep.files.api.repository.RepoIndex
+import org.archivekeep.files.api.repository.RepositoryKnownDevices
 import org.archivekeep.files.api.repository.RepositoryMetadata
 import org.archivekeep.files.api.repository.operations.StatusOperation
 import org.archivekeep.files.driver.filesystem.FileBasedRepositoryMetadataStore
@@ -95,6 +96,7 @@ class FilesDatabaseRepo private constructor(
     private val job: CompletableJob,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val indexStore: DatabaseIndexStore,
+    override val repositoryKnownDevices: RepositoryKnownDevices?,
 ) : AbstractFilesystemWorkingRepository(root) {
     companion object {
         suspend fun open(
@@ -102,13 +104,13 @@ class FilesDatabaseRepo private constructor(
             parentJob: Job? = null,
             stateDispatcher: CoroutineDispatcher = Dispatchers.Default,
             ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-            indexStoreFactory: (scope: CoroutineScope, ioDispatcher: CoroutineDispatcher) -> DatabaseIndexStore,
+            storesFactory: (scope: CoroutineScope, ioDispatcher: CoroutineDispatcher) -> DatabaseRepositoryStores,
         ): FilesDatabaseRepo {
             val job = SupervisorJob(parentJob)
             val scope = CoroutineScope(job + CoroutineName("FilesDatabaseRepo: $root") + stateDispatcher)
-            val indexStore =
+            val stores =
                 withContext(Dispatchers.IO) {
-                    indexStoreFactory(scope, ioDispatcher)
+                    storesFactory(scope, ioDispatcher)
                 }
 
             return FilesDatabaseRepo(
@@ -116,7 +118,8 @@ class FilesDatabaseRepo private constructor(
                 job = job,
                 scope = scope,
                 ioDispatcher = ioDispatcher,
-                indexStore = indexStore,
+                indexStore = stores.index,
+                repositoryKnownDevices = stores.repositoryKnownDevices,
             )
         }
     }

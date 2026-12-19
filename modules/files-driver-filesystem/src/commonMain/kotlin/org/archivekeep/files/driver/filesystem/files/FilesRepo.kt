@@ -26,8 +26,10 @@ import org.archivekeep.files.api.repository.ArchiveFileInfo
 import org.archivekeep.files.api.repository.LocalRepo
 import org.archivekeep.files.api.repository.PLAIN_REPOSITORY_TYPE
 import org.archivekeep.files.api.repository.RepoIndex
+import org.archivekeep.files.api.repository.RepositoryKnownDevices
 import org.archivekeep.files.api.repository.RepositoryMetadata
 import org.archivekeep.files.api.repository.operations.StatusOperation
+import org.archivekeep.files.driver.filesystem.FileBasedRepositoryKnownDevices
 import org.archivekeep.files.driver.filesystem.FileBasedRepositoryMetadataStore
 import org.archivekeep.files.performance.RepoPerformanceTracker
 import org.archivekeep.utils.coroutines.InProgressHandler
@@ -92,6 +94,12 @@ class FilesRepo(
             scope = scope,
             ioDispatcher = ioDispatcher,
             throttlePauseDuration = 500.milliseconds,
+        )
+
+    override val repositoryKnownDevices: RepositoryKnownDevices =
+        FileBasedRepositoryKnownDevices(
+            knownDevicesPath = archiveRoot.resolve("devices.json"),
+            rootExists = { archiveRoot.exists() },
         )
 
     private val inProgressHandler =

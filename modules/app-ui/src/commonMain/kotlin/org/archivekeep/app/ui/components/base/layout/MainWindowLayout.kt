@@ -97,7 +97,11 @@ fun MainWindowLayout(
     ) { drawerState ->
         Column {
             if (applicationNavigationLayout != ApplicationNavigationLayout.RAIL_BAR) {
-                AppBar(drawerState = drawerState, onCloseRequest = onCloseRequest) {
+                AppBar(
+                    drawerState = drawerState,
+                    onCloseRequest = onCloseRequest,
+                    onOpenSettings = { selectedItem.value = settingsNavigable },
+                ) {
                     if (applicationNavigationLayout == ApplicationNavigationLayout.TOP_BAR_EMBEDDED_NAVIGATION) {
                         AppBarNavigation(selectedItem)
                     }
@@ -234,7 +238,9 @@ private fun RailBar(selectedItem: MutableState<NavigableView<View<*>>>) {
             navigablesEnd.forEach {
                 renderItem(Modifier.fillMaxWidth(), selectedItem, it)
             }
-            MainMenuDropdownIconLaunched(Modifier.fillMaxWidth())
+            MainMenuDropdownIconLaunched(Modifier.fillMaxWidth()) {
+                selectedItem.value = settingsNavigable
+            }
         }
     }
 }
@@ -289,6 +295,14 @@ private val navigables =
         ),
     )
 
+private val settingsNavigable =
+    NavigableView(
+        key = "settings",
+        title = { stringResource(Res.string.nav_settings) },
+        icon = Icons.Default.Settings,
+        view = SettingsView(),
+    )
+
 private val navigablesEnd =
     listOfNotNull(
         NavigableView(
@@ -297,16 +311,6 @@ private val navigablesEnd =
             icon = TablerIcons.InfoSquare,
             view = InfoView(),
         ),
-        if (enableUnfinishedFeatures) {
-            NavigableView(
-                key = "settings",
-                title = { stringResource(Res.string.nav_settings) },
-                icon = Icons.Default.Settings,
-                view = SettingsView(),
-            )
-        } else {
-            null
-        },
     )
 
-private val allNavigables = navigables + navigablesEnd
+private val allNavigables = navigables + navigablesEnd + settingsNavigable

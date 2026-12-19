@@ -9,6 +9,8 @@ fun getRepositoryMetadataMemoryDatastorePath(): Path = Path("${getArchiveKeepDat
 
 fun getRepositoryIndexMemoryDatastorePath(): Path = Path("${getArchiveKeepDataDir()}/repository_index_memory.preferences_pb")
 
+fun getConfigurationDatastorePath(): Path = Path("${getArchiveKeepDataDir()}/configuration.preferences_pb")
+
 fun getWalletDatastorePath(): Path = Path("${getArchiveKeepDataDir()}/credentials.jwe")
 
 private fun getXDGBaseDataDir(): String {

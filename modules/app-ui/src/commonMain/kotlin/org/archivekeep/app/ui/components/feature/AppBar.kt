@@ -40,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 fun AppBar(
     drawerState: DrawerState?,
     onCloseRequest: (() -> Unit)?,
+    onOpenSettings: () -> Unit,
     content: @Composable RowScope.() -> Unit,
 ) {
     val credentialStorage = LocalApplicationServices.current.walletDataStore as? PasswordProtectedDataStore
@@ -73,7 +74,7 @@ fun AppBar(
                             )
                         }
 
-                        MainMenuDropdownIconLaunched()
+                        MainMenuDropdownIconLaunched(onOpenSettings = onOpenSettings)
 
                         onCloseRequest?.let {
                             AppBarIconButton(

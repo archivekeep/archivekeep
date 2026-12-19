@@ -27,3 +27,9 @@ message PendingMoveModel {
   string checksumSha256 = 4;
   int64 lastAlive = 5;
 }
+
+message RepositoryKnownDeviceModel {
+  string id = 1;
+  string friendlyName = 2;
+  int64 updatedAtMillis = 3;
+}

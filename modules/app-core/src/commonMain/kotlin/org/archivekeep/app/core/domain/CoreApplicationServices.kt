@@ -3,6 +3,7 @@ package org.archivekeep.app.core.domain
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import org.archivekeep.app.core.domain.archives.ArchiveService
+import org.archivekeep.app.core.domain.device.DeviceInformationService
 import org.archivekeep.app.core.domain.repositories.RepositoryRegistryService
 import org.archivekeep.app.core.domain.repositories.RepositoryService
 import org.archivekeep.app.core.domain.storages.KnownStorageService
@@ -42,6 +43,7 @@ interface CoreApplicationServices {
     val archiveService: ArchiveService
     val storageService: StorageService
     val repositoryService: RepositoryService
+    val deviceInformationService: DeviceInformationService
 
     val storageRegistry: StorageRegistry
     val repositoryRegistryService: RepositoryRegistryService

@@ -3,6 +3,8 @@ package org.archivekeep.files.driver.filesystem.files.sqlite
 import androidx.room.immediateTransaction
 import androidx.room.useWriterConnection
 import kotlinx.coroutines.CancellationException
+import org.archivekeep.files.api.repository.DeviceInformation
+import org.archivekeep.files.driver.filesystem.shouldReplaceDeviceInformation
 import java.util.Date
 
 class SQLiteDataSource(
@@ -11,6 +13,39 @@ class SQLiteDataSource(
     val files = database.fileDAO().getFiles()
 
     suspend fun file(path: String) = database.fileDAO().getFileByPath(path)
+
+    suspend fun getKnownDevices(): List<DeviceInformation> =
+        database
+            .repositoryKnownDeviceDAO()
+            .getDevices()
+            .map {
+                DeviceInformation(it.id, it.friendlyName, it.updatedAtMillis)
+            }.sortedBy { it.id }
+
+    suspend fun upsertKnownDevice(
+        device: DeviceInformation,
+        preferOnEqualTimestamp: Boolean,
+    ) {
+        database.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                val dao = database.repositoryKnownDeviceDAO()
+                val current =
+                    dao.getDeviceById(device.id)?.let {
+                        DeviceInformation(it.id, it.friendlyName, it.updatedAtMillis)
+                    }
+
+                if (shouldReplaceDeviceInformation(current, device, preferOnEqualTimestamp)) {
+                    dao.upsert(
+                        RepositoryKnownDeviceEntity(
+                            id = device.id,
+                            friendlyName = device.friendlyName,
+                            updatedAtMillis = device.updatedAtMillis,
+                        ),
+                    )
+                }
+            }
+        }
+    }
 
     suspend fun storeFile(
         path: String,

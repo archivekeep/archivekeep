@@ -113,6 +113,10 @@
     <string name="home_section_local_archives">Lokálne archívy</string>
     <string name="home_section_external_archives">Externé archívy</string>
     <string name="home_section_external_storages">Externé úložiská</string>
+    <string name="device_name">Názov zariadenia</string>
+    <string name="device_name_explanation">Tento názov sa ukladá v tomto zariadení a prostredníctvom repozitárov sa zdieľa s ostatnými zariadeniami, aby bolo možné identifikovať, ktoré zariadenie vykonalo jednotlivé akcie.</string>
+    <string name="device_name_invalid">Zadajte názov s dĺžkou 1 až 64 znakov.</string>
+    <string name="device_name_update_failed">Názov zariadenia sa nepodarilo uložiť: %1$s</string>
 
     <!-- Onboarding Carousel -->
     <string name="onboarding_page_count_label">Stránka %1$d z %2$d</string>
@@ -166,6 +170,7 @@
     <string name="main_menu">Hlavné menu</string>
     <string name="main_menu_add_file_repository">Pridať súborový repozitár …</string>
     <string name="main_menu_add_remote_repository">Pridať vzdialený repozitár …</string>
+    <string name="main_menu_settings">Nastavenia …</string>
 
     <!-- ==================== STORAGE DROPDOWN ==================== -->
 

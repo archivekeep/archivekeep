@@ -2,7 +2,7 @@ package org.archivekeep.files.driver.filesystem.files.sqlite
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import org.archivekeep.files.driver.filesystem.files.DatabaseIndexStore
+import org.archivekeep.files.driver.filesystem.files.DatabaseRepositoryStores
 import org.archivekeep.files.driver.filesystem.files.FilesDatabaseRepoFactory
 import kotlin.io.path.createDirectory
 import kotlin.io.path.exists
@@ -27,10 +27,13 @@ val FilesSqliteRepoFactory =
                 scope: CoroutineScope,
                 stateDispatcher: CoroutineDispatcher,
                 ioDispatcher: CoroutineDispatcher,
-            ): DatabaseIndexStore {
+            ): DatabaseRepositoryStores {
                 val database = createIndexDatabase(dbPath, ioDispatcher)
                 val sqliteDataSource = SQLiteDataSource(database)
-                return SQLiteIndexStore(sqliteDataSource)
+                return DatabaseRepositoryStores(
+                    index = SQLiteIndexStore(sqliteDataSource),
+                    repositoryKnownDevices = SQLiteRepositoryKnownDevices(sqliteDataSource),
+                )
             }
         }
     }

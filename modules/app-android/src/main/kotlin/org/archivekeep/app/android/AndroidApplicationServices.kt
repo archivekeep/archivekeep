@@ -1,6 +1,7 @@
 package org.archivekeep.app.android
 
 import android.content.Context
+import android.os.Build
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.DependencyGraph
@@ -9,14 +10,18 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExecutorCoroutineDispatcher
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.archivekeep.app.core.domain.CoreApplicationServiceScope
 import org.archivekeep.app.core.domain.CoreApplicationServicesGraph
+import org.archivekeep.app.core.domain.device.DeviceNameSuggestion
 import org.archivekeep.app.core.domain.storages.StorageDriver
+import org.archivekeep.app.core.persistence.configuration.ConfigurationDataStore
+import org.archivekeep.app.core.persistence.configuration.createConfigurationDataStore
 import org.archivekeep.app.core.persistence.credentials.CredentialsStore
 import org.archivekeep.app.core.persistence.credentials.WalletPO
+import org.archivekeep.app.core.persistence.device.DeviceInformationProfileStore
+import org.archivekeep.app.core.persistence.device.DeviceInformationProfileStoreInDataStore
 import org.archivekeep.app.core.persistence.drivers.filesystem.AndroidFileStores
 import org.archivekeep.app.core.persistence.drivers.filesystem.FileStores
 import org.archivekeep.app.core.persistence.drivers.filesystem.FileSystemStorageDriver
@@ -81,6 +86,21 @@ interface AndroidApplicationServices :
         scope: CoroutineScope,
         paths: AndroidEnvironmentPaths,
     ): MemorizedRepositoryMetadataRepository = MemorizedRepositoryMetadataRepositoryInDataStore(scope, paths.getRepositoryMetadataMemoryDatastoreFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun configurationDataStore(
+        scope: CoroutineScope,
+        paths: AndroidEnvironmentPaths,
+    ): ConfigurationDataStore = createConfigurationDataStore(scope, paths.getConfigurationDatastoreFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun deviceInformationProfileStore(configurationDataStore: ConfigurationDataStore): DeviceInformationProfileStore =
+        DeviceInformationProfileStoreInDataStore(configurationDataStore)
+
+    @Provides
+    fun deviceNameSuggestion(): DeviceNameSuggestion = DeviceNameSuggestion { Build.MODEL ?: "Android device" }
 
     @Provides
     @SingleIn(AppScope::class)

@@ -23,6 +23,7 @@ class RocksDBStore(
     val cfFiles: ColumnFamilyHandle,
     val cfIncomingFiles: ColumnFamilyHandle,
     val cfPendingMoves: ColumnFamilyHandle,
+    val cfRepositoryKnownDevices: ColumnFamilyHandle,
     scope: CoroutineScope = CoroutineScope(Dispatchers.IO),
     dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
@@ -42,7 +43,7 @@ class RocksDBStore(
             setAllowWriteStall(false)
         }
 
-    private val allCfHandles = listOf(cfFiles, cfIncomingFiles, cfPendingMoves)
+    private val allCfHandles = listOf(cfFiles, cfIncomingFiles, cfPendingMoves, cfRepositoryKnownDevices)
 
     private val flushRequested =
         MutableSharedFlow<Unit>(

@@ -12,9 +12,14 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.archivekeep.app.core.domain.CoreApplicationServiceScope
 import org.archivekeep.app.core.domain.CoreApplicationServicesGraph
+import org.archivekeep.app.core.domain.device.DeviceNameSuggestion
 import org.archivekeep.app.core.domain.storages.StorageDriver
+import org.archivekeep.app.core.persistence.configuration.ConfigurationDataStore
+import org.archivekeep.app.core.persistence.configuration.createConfigurationDataStore
 import org.archivekeep.app.core.persistence.credentials.CredentialsStore
 import org.archivekeep.app.core.persistence.credentials.WalletPO
+import org.archivekeep.app.core.persistence.device.DeviceInformationProfileStore
+import org.archivekeep.app.core.persistence.device.DeviceInformationProfileStoreInDataStore
 import org.archivekeep.app.core.persistence.drivers.filesystem.DesktopFileStores
 import org.archivekeep.app.core.persistence.drivers.filesystem.FileStores
 import org.archivekeep.app.core.persistence.drivers.filesystem.FileSystemStorageDriver
@@ -75,6 +80,21 @@ interface DesktopApplicationServices :
     @SingleIn(AppScope::class)
     fun repositoryMetadataMemory(scope: CoroutineScope): MemorizedRepositoryMetadataRepository =
         MemorizedRepositoryMetadataRepositoryInDataStore(scope, getRepositoryMetadataMemoryDatastorePath().toFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun configurationDataStore(scope: CoroutineScope): ConfigurationDataStore = createConfigurationDataStore(scope, getConfigurationDatastorePath().toFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun deviceInformationProfileStore(configurationDataStore: ConfigurationDataStore): DeviceInformationProfileStore =
+        DeviceInformationProfileStoreInDataStore(configurationDataStore)
+
+    @Provides
+    fun deviceNameSuggestion(): DeviceNameSuggestion =
+        DeviceNameSuggestion {
+            System.getenv("HOSTNAME") ?: System.getenv("COMPUTERNAME") ?: System.getProperty("user.name") ?: "ArchiveKeep device"
+        }
 
     @Provides
     @SingleIn(AppScope::class)

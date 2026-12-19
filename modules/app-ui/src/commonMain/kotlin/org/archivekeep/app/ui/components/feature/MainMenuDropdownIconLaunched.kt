@@ -26,10 +26,14 @@ import org.archivekeep.ui.resources.Res
 import org.archivekeep.ui.resources.common_menu
 import org.archivekeep.ui.resources.main_menu_add_file_repository
 import org.archivekeep.ui.resources.main_menu_add_remote_repository
+import org.archivekeep.ui.resources.main_menu_settings
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun MainMenuDropdownIconLaunched(modifier: Modifier = Modifier) {
+fun MainMenuDropdownIconLaunched(
+    modifier: Modifier = Modifier,
+    onOpenSettings: () -> Unit,
+) {
     val operationsLaunchers = LocalArchiveOperationLaunchers.current
 
     var isDropdownExpanded by
@@ -69,6 +73,12 @@ fun MainMenuDropdownIconLaunched(modifier: Modifier = Modifier) {
                 isDropdownExpanded = false
             }, text = {
                 Text(stringResource(Res.string.main_menu_add_remote_repository))
+            })
+            DropdownMenuItem(onClick = {
+                onOpenSettings()
+                isDropdownExpanded = false
+            }, text = {
+                Text(stringResource(Res.string.main_menu_settings))
             })
         }
     }

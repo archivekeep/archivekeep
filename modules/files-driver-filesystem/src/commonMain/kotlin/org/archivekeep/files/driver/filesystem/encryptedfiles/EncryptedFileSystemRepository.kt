@@ -30,6 +30,7 @@ import org.archivekeep.files.api.repository.ENCRYPTED_FILES_DIRECTORY
 import org.archivekeep.files.api.repository.ENCRYPTED_REPOSITORY_TYPE
 import org.archivekeep.files.api.repository.Repo
 import org.archivekeep.files.api.repository.RepoIndex
+import org.archivekeep.files.api.repository.RepositoryKnownDevices
 import org.archivekeep.files.api.repository.RepositoryMetadata
 import org.archivekeep.files.api.repository.VAULT_FILENAME
 import org.archivekeep.files.crypto.EncryptedFileSystemRepositoryVaultContents
@@ -37,6 +38,7 @@ import org.archivekeep.files.crypto.file.EncryptedFileMetadata
 import org.archivekeep.files.crypto.file.readCryptoStream
 import org.archivekeep.files.crypto.file.writeCryptoStream
 import org.archivekeep.files.crypto.verifyingStreamViaBackgroundCoroutine
+import org.archivekeep.files.driver.filesystem.FileBasedRepositoryKnownDevices
 import org.archivekeep.files.driver.filesystem.FileBasedRepositoryMetadataStore
 import org.archivekeep.files.driver.filesystem.files.safeSubPath
 import org.archivekeep.files.performance.RepoPerformanceTracker
@@ -90,6 +92,12 @@ class EncryptedFileSystemRepository private constructor(
             scope = scope,
             ioDispatcher = ioDispatcher,
             throttlePauseDuration = throttlePauseDuration,
+        )
+
+    override val repositoryKnownDevices: RepositoryKnownDevices =
+        FileBasedRepositoryKnownDevices(
+            knownDevicesPath = root.resolve("devices.json"),
+            rootExists = { root.exists() },
         )
 
     private val inProgressHandler = InProgressHandler(scope)

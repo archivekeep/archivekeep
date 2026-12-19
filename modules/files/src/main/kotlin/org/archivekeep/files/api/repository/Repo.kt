@@ -49,6 +49,8 @@ data class RepositoryMetadata(
 interface Repo {
     val indexFlow: StateFlow<Loadable<RepoIndex>>
     val metadataFlow: Flow<Loadable<RepositoryMetadata>>
+    val repositoryKnownDevices: RepositoryKnownDevices?
+        get() = null
 
     suspend fun index(): RepoIndex
 

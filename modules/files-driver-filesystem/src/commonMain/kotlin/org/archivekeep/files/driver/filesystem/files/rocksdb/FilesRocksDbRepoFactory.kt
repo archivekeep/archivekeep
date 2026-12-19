@@ -2,7 +2,7 @@ package org.archivekeep.files.driver.filesystem.files.rocksdb
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import org.archivekeep.files.driver.filesystem.files.DatabaseIndexStore
+import org.archivekeep.files.driver.filesystem.files.DatabaseRepositoryStores
 import org.archivekeep.files.driver.filesystem.files.FilesDatabaseRepoFactory
 import kotlin.io.path.createDirectory
 import kotlin.io.path.exists
@@ -27,9 +27,12 @@ val FilesRocksDbRepoFactory =
                 scope: CoroutineScope,
                 stateDispatcher: CoroutineDispatcher,
                 ioDispatcher: CoroutineDispatcher,
-            ): DatabaseIndexStore {
+            ): DatabaseRepositoryStores {
                 val rocksDBStore = openRocksDBStore(dbPath.pathString, scope, ioDispatcher)
-                return RocksDBIndexStore(rocksDBStore)
+                return DatabaseRepositoryStores(
+                    index = RocksDBIndexStore(rocksDBStore),
+                    repositoryKnownDevices = RocksDBRepositoryKnownDevices(rocksDBStore),
+                )
             }
         }
     }

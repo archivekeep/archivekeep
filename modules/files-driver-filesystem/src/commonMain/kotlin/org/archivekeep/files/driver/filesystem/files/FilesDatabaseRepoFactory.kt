@@ -19,7 +19,7 @@ class FilesDatabaseRepoFactory(
             scope: CoroutineScope,
             stateDispatcher: CoroutineDispatcher,
             ioDispatcher: CoroutineDispatcher,
-        ): DatabaseIndexStore
+        ): DatabaseRepositoryStores
     }
 
     suspend fun openOrNull(
