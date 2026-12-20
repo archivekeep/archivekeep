@@ -32,6 +32,7 @@ val FilesRocksDbRepoFactory =
                 return DatabaseRepositoryStores(
                     index = RocksDBIndexStore(rocksDBStore),
                     repositoryKnownDevices = RocksDBRepositoryKnownDevices(rocksDBStore),
+                    repositoryFileVerificationRecords = RocksDBRepositoryFileVerificationRecords(rocksDBStore),
                 )
             }
         }

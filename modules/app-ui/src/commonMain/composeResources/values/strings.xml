@@ -310,6 +310,8 @@
     <string name="dialog_forget_repository_title">Forget repository</string>
     <string name="dialog_forget_repository_message">Repository %1$s stored in %2$s will be removed from local registry of known repositories.</string>
     <string name="dialog_forget_repository_data_not_deleted">Data files are not deleted</string>
+    <string name="dialog_forget_repository_keep_verification_history">Keep local verification history</string>
+    <string name="dialog_forget_repository_delete_verification_history">Delete local verification history</string>
 
     <!-- ==================== DIALOG: FORGET STORAGE ==================== -->
 
@@ -395,10 +397,27 @@
     <!-- ==================== DIALOG: VERIFY CONTENTS ==================== -->
 
     <string name="dialog_verify_title">Verify contents</string>
-    <string name="dialog_verify_info">Your files might have changed or become corrupted over time, even if everything looks fine — for example, from silent disk errors (bit rot) or malware tampering. This check compares each file against its saved fingerprint so you can spot the damage early.</string>
-    <string name="dialog_verify_files_to_check">Will check %1$s files</string>
+    <string name="dialog_verify_mode_limitations">Continue verification can reuse recent successful checks after confirming each file exists and has its indexed size. This quick check cannot detect same-size corruption; choose full verification after replacing or suspecting a repository copy.</string>
+    <string name="dialog_verify_estimated_checksum_reads">Estimated checksum reads: %1$s files</string>
+    <string name="dialog_verify_mode_continue">Continue verification (%1$s checksums)</string>
+    <string name="dialog_verify_mode_continue_unavailable">Continue verification (no local history)</string>
+    <string name="dialog_verify_mode_full">Full verification (%1$s checksums)</string>
+    <string name="dialog_verify_preservation_warning">Some verification results could not be saved (%1$s files).</string>
     <string name="dialog_verify_verified">Verified %1$s of %2$s</string>
+    <string name="dialog_verify_deeply_verified">Deeply verified %1$s of %2$s</string>
+    <string name="dialog_verify_quick_checked">Quick checked %1$s of %2$s</string>
     <string name="dialog_verify_failed">Failed %1$s of %2$s</string>
+    <string name="dialog_verify_not_yet_checked">Not yet checked %1$s of %2$s</string>
+    <string name="dialog_verify_completely_verified">Every file was deeply verified successfully.</string>
+    <string name="dialog_verify_delete_cache">Delete verification cache for this machine</string>
+    <string name="dialog_verify_delete_cache_title">Delete verification cache?</string>
+    <string name="dialog_verify_delete_cache_confirmation">This removes this repository’s local verification history and this machine’s shared history. Repository files and other machines’ history are not changed.</string>
+    <string name="dialog_verify_delete_cache_deleting">Deleting verification cache…</string>
+    <string name="dialog_verify_delete_cache_result">Local history: %1$s. Shared history: %2$s.</string>
+    <string name="dialog_verify_delete_cache_cleared">cleared</string>
+    <string name="dialog_verify_delete_cache_failed">could not be cleared</string>
+    <string name="dialog_verify_delete_cache_unavailable">unavailable</string>
+    <string name="dialog_verify_delete_cache_blocked">Verification is running, so the cache was not deleted.</string>
     <string name="procedure_execute_verify">Execute verification</string>
 
     <!-- ==================== DIALOG: INDEX UPDATE ==================== -->

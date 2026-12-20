@@ -33,6 +33,7 @@ val FilesSqliteRepoFactory =
                 return DatabaseRepositoryStores(
                     index = SQLiteIndexStore(sqliteDataSource),
                     repositoryKnownDevices = SQLiteRepositoryKnownDevices(sqliteDataSource),
+                    repositoryFileVerificationRecords = SQLiteRepositoryFileVerificationRecords(sqliteDataSource),
                 )
             }
         }

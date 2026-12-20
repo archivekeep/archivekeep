@@ -37,6 +37,8 @@ import org.archivekeep.app.ui.domain.services.AndroidRepositoryOpenService
 import org.archivekeep.app.ui.domain.services.RepositoryOpenService
 import org.archivekeep.app.ui.domain.wiring.ApplicationServices
 import org.archivekeep.app.ui.utils.ApplicationMetadata
+import org.archivekeep.files.api.repository.LocalFileVerificationRecords
+import org.archivekeep.files.driver.filesystem.files.sqlite.createLocalFileVerificationRecords
 import org.archivekeep.utils.datastore.passwordprotected.ProtectedDataStore
 import java.util.concurrent.Executor
 
@@ -93,6 +95,11 @@ interface AndroidApplicationServices :
         scope: CoroutineScope,
         paths: AndroidEnvironmentPaths,
     ): ConfigurationDataStore = createConfigurationDataStore(scope, paths.getConfigurationDatastoreFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun localFileVerificationRecords(paths: AndroidEnvironmentPaths): LocalFileVerificationRecords =
+        createLocalFileVerificationRecords(paths.getVerificationHistoryDatabaseFile().toPath())
 
     @Provides
     @SingleIn(AppScope::class)

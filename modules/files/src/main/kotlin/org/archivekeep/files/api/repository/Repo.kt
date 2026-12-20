@@ -51,6 +51,8 @@ interface Repo {
     val metadataFlow: Flow<Loadable<RepositoryMetadata>>
     val repositoryKnownDevices: RepositoryKnownDevices?
         get() = null
+    val repositoryFileVerificationRecords: RepositoryFileVerificationRecords?
+        get() = null
 
     suspend fun index(): RepoIndex
 

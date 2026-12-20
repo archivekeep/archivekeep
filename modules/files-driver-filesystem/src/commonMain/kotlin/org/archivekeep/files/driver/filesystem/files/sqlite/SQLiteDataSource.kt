@@ -3,7 +3,11 @@ package org.archivekeep.files.driver.filesystem.files.sqlite
 import androidx.room.immediateTransaction
 import androidx.room.useWriterConnection
 import kotlinx.coroutines.CancellationException
+import org.archivekeep.files.api.repository.ActorReference
+import org.archivekeep.files.api.repository.ActorType
 import org.archivekeep.files.api.repository.DeviceInformation
+import org.archivekeep.files.api.repository.FileVerificationOutcome
+import org.archivekeep.files.api.repository.FileVerificationRecord
 import org.archivekeep.files.driver.filesystem.shouldReplaceDeviceInformation
 import java.util.Date
 
@@ -45,6 +49,64 @@ class SQLiteDataSource(
                 }
             }
         }
+    }
+
+    suspend fun getFileVerificationRecords(namespace: String): List<FileVerificationRecord> =
+        database
+            .fileVerificationRecordDAO()
+            .records(namespace)
+            .map {
+                FileVerificationRecord(
+                    actor = ActorReference(ActorType(it.actorType), it.actorId),
+                    path = it.path,
+                    outcome = FileVerificationOutcome.valueOf(it.outcome),
+                    expectedChecksumSha256 = it.expectedChecksumSha256,
+                    actualChecksumSha256 = it.actualChecksumSha256,
+                    expectedSize = it.expectedSize,
+                    actualSize = it.actualSize,
+                    startedAtMillis = it.startedAtMillis,
+                    durationMillis = it.durationMillis,
+                )
+            }
+
+    suspend fun upsertFileVerificationRecord(
+        namespace: String,
+        record: FileVerificationRecord,
+    ) {
+        database.useWriterConnection { transactor ->
+            transactor.immediateTransaction {
+                val dao = database.fileVerificationRecordDAO()
+                val current = dao.record(namespace, record.actor.type.value, record.actor.id, record.path)
+                if (current == null || current.startedAtMillis <= record.startedAtMillis) {
+                    dao.upsert(
+                        FileVerificationRecordEntity(
+                            namespace = namespace,
+                            actorType = record.actor.type.value,
+                            actorId = record.actor.id,
+                            path = record.path,
+                            outcome = record.outcome.name,
+                            expectedChecksumSha256 = record.expectedChecksumSha256,
+                            actualChecksumSha256 = record.actualChecksumSha256,
+                            expectedSize = record.expectedSize,
+                            actualSize = record.actualSize,
+                            startedAtMillis = record.startedAtMillis,
+                            durationMillis = record.durationMillis,
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    suspend fun deleteFileVerificationRecords(namespace: String) {
+        database.fileVerificationRecordDAO().deleteNamespace(namespace)
+    }
+
+    suspend fun deleteFileVerificationRecords(
+        namespace: String,
+        actor: ActorReference,
+    ) {
+        database.fileVerificationRecordDAO().deleteActor(namespace, actor.type.value, actor.id)
     }
 
     suspend fun storeFile(

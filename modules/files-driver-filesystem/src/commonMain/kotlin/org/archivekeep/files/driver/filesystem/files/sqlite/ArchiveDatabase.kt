@@ -13,8 +13,14 @@ expect object ArchiveDatabaseConstructor : RoomDatabaseConstructor<ArchiveDataba
 }
 
 @Database(
-    entities = [FileEntity::class, IncomingFileEntity::class, PendingMoveEntity::class, RepositoryKnownDeviceEntity::class],
-    version = 2,
+    entities = [
+        FileEntity::class,
+        IncomingFileEntity::class,
+        PendingMoveEntity::class,
+        RepositoryKnownDeviceEntity::class,
+        FileVerificationRecordEntity::class,
+    ],
+    version = 3,
 )
 @TypeConverters(DateConverter::class)
 @ConstructedBy(ArchiveDatabaseConstructor::class)
@@ -26,4 +32,6 @@ abstract class ArchiveDatabase : RoomDatabase() {
     abstract fun pendingMoveDAO(): PendingMoveDAO
 
     abstract fun repositoryKnownDeviceDAO(): RepositoryKnownDeviceDAO
+
+    abstract fun fileVerificationRecordDAO(): FileVerificationRecordDAO
 }

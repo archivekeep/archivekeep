@@ -13,6 +13,7 @@ import maryk.rocksdb.defaultColumnFamily
 import maryk.rocksdb.loadRocksDBLibrary
 import maryk.rocksdb.openRocksDB
 import org.archivekeep.files.driver.filesystem.files.rocksdb.model.FileColumnFamily
+import org.archivekeep.files.driver.filesystem.files.rocksdb.model.FileVerificationRecordsColumnFamily
 import org.archivekeep.files.driver.filesystem.files.rocksdb.model.IncomingFileColumnFamily
 import org.archivekeep.files.driver.filesystem.files.rocksdb.model.PendingMoveColumnFamily
 import org.archivekeep.files.driver.filesystem.files.rocksdb.model.RepositoryKnownDevicesColumnFamily
@@ -56,6 +57,7 @@ internal fun openRocksDBStore(
             ColumnFamilyDescriptor(IncomingFileColumnFamily.encodeToByteArray(), cfOptions),
             ColumnFamilyDescriptor(PendingMoveColumnFamily.encodeToByteArray(), cfOptions),
             ColumnFamilyDescriptor(RepositoryKnownDevicesColumnFamily.encodeToByteArray(), cfOptions),
+            ColumnFamilyDescriptor(FileVerificationRecordsColumnFamily.encodeToByteArray(), cfOptions),
         )
 
     val cfHandles = mutableListOf<ColumnFamilyHandle>()
@@ -72,9 +74,10 @@ internal fun openRocksDBStore(
     val cfIncomingFiles = cfHandles[2]
     val cfPendingMoves = cfHandles[3]
     val cfRepositoryKnownDevices = cfHandles[4]
+    val cfFileVerificationRecords = cfHandles[5]
 
     cfOptions.close()
     dbOptions.close()
 
-    return RocksDBStore(database, cfFiles, cfIncomingFiles, cfPendingMoves, cfRepositoryKnownDevices, scope, dispatcher)
+    return RocksDBStore(database, cfFiles, cfIncomingFiles, cfPendingMoves, cfRepositoryKnownDevices, cfFileVerificationRecords, scope, dispatcher)
 }

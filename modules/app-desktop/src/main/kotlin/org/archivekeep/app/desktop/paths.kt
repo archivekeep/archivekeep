@@ -11,6 +11,8 @@ fun getRepositoryIndexMemoryDatastorePath(): Path = Path("${getArchiveKeepDataDi
 
 fun getConfigurationDatastorePath(): Path = Path("${getArchiveKeepDataDir()}/configuration.preferences_pb")
 
+fun getVerificationHistoryDatabasePath(): Path = Path("${getArchiveKeepDataDir()}/verification-history.db")
+
 fun getWalletDatastorePath(): Path = Path("${getArchiveKeepDataDir()}/credentials.jwe")
 
 private fun getXDGBaseDataDir(): String {

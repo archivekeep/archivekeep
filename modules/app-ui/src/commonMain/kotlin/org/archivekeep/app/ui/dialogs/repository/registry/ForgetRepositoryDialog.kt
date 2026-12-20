@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import org.archivekeep.app.core.domain.repositories.Repository
 import org.archivekeep.app.core.domain.repositories.RepositoryRegistryService
 import org.archivekeep.app.core.domain.storages.StorageRepository
@@ -18,6 +20,7 @@ import org.archivekeep.app.core.domain.storages.StorageService
 import org.archivekeep.app.core.utils.identifiers.RepositoryURI
 import org.archivekeep.app.ui.components.feature.dialogs.SimpleActionDialogControlButtons
 import org.archivekeep.app.ui.components.feature.dialogs.operations.LaunchableExecutionErrorIfPresent
+import org.archivekeep.app.ui.components.designsystem.input.RadioWithText
 import org.archivekeep.app.ui.dialogs.repository.AbstractRepositoryDialog
 import org.archivekeep.app.ui.domain.wiring.LocalApplicationServices
 import org.archivekeep.app.ui.utils.Launchable
@@ -28,6 +31,8 @@ import org.archivekeep.ui.resources.Res
 import org.archivekeep.ui.resources.common_forget
 import org.archivekeep.ui.resources.dialog_forget_repository_data_not_deleted
 import org.archivekeep.ui.resources.dialog_forget_repository_message
+import org.archivekeep.ui.resources.dialog_forget_repository_delete_verification_history
+import org.archivekeep.ui.resources.dialog_forget_repository_keep_verification_history
 import org.archivekeep.ui.resources.dialog_forget_repository_title
 import org.archivekeep.utils.loading.Loadable
 import org.archivekeep.utils.loading.mapToLoadable
@@ -44,12 +49,17 @@ class ForgetRepositoryDialog(
         val _onClose: () -> Unit,
     ) : IVM {
         val storageRepository = storageService.repository(uri)
+        val keepVerificationHistory = MutableStateFlow(true)
 
         val launchable =
             simpleLaunchable(scope) {
-                repositoryRegistryService.forgetRepository(uri)
+                repositoryRegistryService.forgetRepository(uri, keepVerificationHistory.value)
                 onClose()
             }
+
+        fun setKeepVerificationHistory(keep: Boolean) {
+            keepVerificationHistory.value = keep
+        }
 
         override fun onClose() {
             _onClose()
@@ -60,6 +70,8 @@ class ForgetRepositoryDialog(
         val currentRepo: StorageRepository,
         val launchable: Launchable<Unit>,
         val onClose: () -> Unit,
+        val keepVerificationHistory: Boolean,
+        val onKeepVerificationHistoryChanged: (Boolean) -> Unit,
     ) {
         val action by launchable.asTrivialAction()
     }
@@ -87,9 +99,16 @@ class ForgetRepositoryDialog(
     @Composable
     override fun rememberState(vm: VM): Loadable<State> =
         remember(vm) {
-            vm.storageRepository.mapToLoadable { storageRepository ->
-                State(storageRepository, vm.launchable, vm::onClose)
+            combine(vm.storageRepository, vm.keepVerificationHistory) { storageRepository, keepHistory ->
+                State(
+                    storageRepository,
+                    vm.launchable,
+                    vm::onClose,
+                    keepHistory,
+                    vm::setKeepVerificationHistory,
+                )
             }
+                .mapToLoadable { it }
         }.collectLoadableFlow()
 
     @Composable
@@ -104,6 +123,16 @@ class ForgetRepositoryDialog(
         Text(
             stringResource(Res.string.dialog_forget_repository_data_not_deleted),
             modifier = Modifier.padding(top = 10.dp),
+        )
+        RadioWithText(
+            selected = state.keepVerificationHistory,
+            onClick = { state.onKeepVerificationHistoryChanged(true) },
+            text = stringResource(Res.string.dialog_forget_repository_keep_verification_history),
+        )
+        RadioWithText(
+            selected = !state.keepVerificationHistory,
+            onClick = { state.onKeepVerificationHistoryChanged(false) },
+            text = stringResource(Res.string.dialog_forget_repository_delete_verification_history),
         )
         LaunchableExecutionErrorIfPresent(state.launchable)
     }

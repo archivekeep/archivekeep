@@ -18,6 +18,15 @@ internal val migration1To2 =
         }
     }
 
+internal val migration2To3 =
+    object : Migration(2, 3) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                """CREATE TABLE IF NOT EXISTS `FileVerificationRecordEntity` (`namespace` TEXT NOT NULL, `actorType` TEXT NOT NULL, `actorId` TEXT NOT NULL, `path` TEXT NOT NULL, `outcome` TEXT NOT NULL, `expectedChecksumSha256` TEXT NOT NULL, `actualChecksumSha256` TEXT, `expectedSize` INTEGER, `actualSize` INTEGER, `startedAtMillis` INTEGER NOT NULL, `durationMillis` INTEGER NOT NULL, PRIMARY KEY(`namespace`, `actorType`, `actorId`, `path`))""",
+            )
+        }
+    }
+
 expect fun createDatabaseBuilder(path: Path): RoomDatabase.Builder<ArchiveDatabase>
 
 fun createIndexDatabase(
@@ -27,5 +36,5 @@ fun createIndexDatabase(
     createDatabaseBuilder(path)
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(coroutineContext)
-        .addMigrations(migration1To2)
+        .addMigrations(migration1To2, migration2To3)
         .build()

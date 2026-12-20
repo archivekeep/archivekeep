@@ -28,7 +28,9 @@ import org.archivekeep.app.core.persistence.registry.RegistryDataStore
 import org.archivekeep.app.core.persistence.repository.MemorizedRepositoryIndexRepository
 import org.archivekeep.app.core.persistence.repository.MemorizedRepositoryMetadataRepository
 import org.archivekeep.app.core.utils.identifiers.RepositoryURI
+import org.archivekeep.files.api.repository.LocalFileVerificationRecords
 import org.archivekeep.files.api.repository.RepoIndex
+import org.archivekeep.files.driver.inmemory.InMemoryLocalFileVerificationRecords
 import org.archivekeep.utils.datastore.passwordprotected.PasswordProtectedJoseStorageInFile
 import org.archivekeep.utils.datastore.passwordprotected.ProtectedDataStore
 import org.archivekeep.utils.loading.Loadable
@@ -120,6 +122,10 @@ interface DemoApplicationServices : CoreApplicationServicesGraph {
     @Provides
     @SingleIn(AppScope::class)
     fun deviceInformationProfileStore(): DeviceInformationProfileStore = InMemoryDeviceInformationProfileStore()
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun localFileVerificationRecords(): LocalFileVerificationRecords = InMemoryLocalFileVerificationRecords()
 
     @Provides
     fun deviceNameSuggestion(): DeviceNameSuggestion = DeviceNameSuggestion { "Demo device" }

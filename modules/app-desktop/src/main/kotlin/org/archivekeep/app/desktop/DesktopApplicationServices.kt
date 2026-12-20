@@ -37,6 +37,8 @@ import org.archivekeep.app.ui.domain.services.RepositoryOpenService
 import org.archivekeep.app.ui.domain.wiring.ApplicationServices
 import org.archivekeep.app.ui.utils.ApplicationMetadata
 import org.archivekeep.app.ui.utils.PropertiesApplicationMetadata
+import org.archivekeep.files.api.repository.LocalFileVerificationRecords
+import org.archivekeep.files.driver.filesystem.files.sqlite.createLocalFileVerificationRecords
 import org.archivekeep.utils.datastore.passwordprotected.PasswordProtectedJoseStorageInFile
 import org.archivekeep.utils.datastore.passwordprotected.ProtectedDataStore
 
@@ -84,6 +86,10 @@ interface DesktopApplicationServices :
     @Provides
     @SingleIn(AppScope::class)
     fun configurationDataStore(scope: CoroutineScope): ConfigurationDataStore = createConfigurationDataStore(scope, getConfigurationDatastorePath().toFile())
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun localFileVerificationRecords(): LocalFileVerificationRecords = createLocalFileVerificationRecords(getVerificationHistoryDatabasePath())
 
     @Provides
     @SingleIn(AppScope::class)

@@ -32,6 +32,7 @@ import org.archivekeep.files.api.exceptions.NotRegularFilePath
 import org.archivekeep.files.api.repository.ArchiveFileInfo
 import org.archivekeep.files.api.repository.LocalRepo
 import org.archivekeep.files.api.repository.RepoIndex
+import org.archivekeep.files.api.repository.RepositoryFileVerificationRecords
 import org.archivekeep.files.api.repository.RepositoryKnownDevices
 import org.archivekeep.files.api.repository.RepositoryMetadata
 import org.archivekeep.files.api.repository.operations.StatusOperation
@@ -97,6 +98,7 @@ class FilesDatabaseRepo private constructor(
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val indexStore: DatabaseIndexStore,
     override val repositoryKnownDevices: RepositoryKnownDevices?,
+    override val repositoryFileVerificationRecords: RepositoryFileVerificationRecords?,
 ) : AbstractFilesystemWorkingRepository(root) {
     companion object {
         suspend fun open(
@@ -120,6 +122,7 @@ class FilesDatabaseRepo private constructor(
                 ioDispatcher = ioDispatcher,
                 indexStore = stores.index,
                 repositoryKnownDevices = stores.repositoryKnownDevices,
+                repositoryFileVerificationRecords = stores.repositoryFileVerificationRecords,
             )
         }
     }

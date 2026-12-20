@@ -11,6 +11,7 @@ import org.archivekeep.app.core.persistence.repository.MemorizedRepositoryIndexR
 import org.archivekeep.app.core.persistence.repository.MemorizedRepositoryMetadataRepository
 import org.archivekeep.app.core.persistence.repository.MemorizedRepositoryMetadataService
 import org.archivekeep.app.core.utils.identifiers.RepositoryURI
+import org.archivekeep.files.api.repository.LocalFileVerificationRecords
 
 @Inject
 @SingleIn(AppScope::class)
@@ -22,8 +23,16 @@ class RepositoryRegistryService(
     val memorizedRepositoryMetadataService: MemorizedRepositoryMetadataService,
     val repositoryService: RepositoryService,
     val storageDrivers: Map<String, StorageDriver>,
+    val localFileVerificationRecords: LocalFileVerificationRecords,
 ) {
-    suspend fun forgetRepository(uri: RepositoryURI) {
+    suspend fun forgetRepository(
+        uri: RepositoryURI,
+        keepVerificationHistory: Boolean = true,
+    ) {
+        if (!keepVerificationHistory) {
+            localFileVerificationRecords.deleteRepository(uri.toString())
+        }
+
         registry.updateRepositories { old ->
             old.filter { it.uri != uri }.toSet()
         }

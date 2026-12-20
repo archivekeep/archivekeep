@@ -33,3 +33,22 @@ message RepositoryKnownDeviceModel {
   string friendlyName = 2;
   int64 updatedAtMillis = 3;
 }
+
+message FileVerificationRecordKeyModel {
+  string actorType = 1;
+  string actorId = 2;
+  string path = 3;
+}
+
+message FileVerificationRecordModel {
+  string actorType = 1;
+  string actorId = 2;
+  string path = 3;
+  string outcome = 4;
+  string expectedChecksumSha256 = 5;
+  optional string actualChecksumSha256 = 6;
+  optional int64 expectedSize = 7;
+  optional int64 actualSize = 8;
+  int64 startedAtMillis = 9;
+  int64 durationMillis = 10;
+}

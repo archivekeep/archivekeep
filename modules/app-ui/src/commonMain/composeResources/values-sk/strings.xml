@@ -301,6 +301,8 @@
     <string name="dialog_forget_repository_title">Zabudnúť repozitár</string>
     <string name="dialog_forget_repository_message">Repozitár %1$s uložený v %2$s bude odstránený z lokálneho registru známých repozitárov.</string>
     <string name="dialog_forget_repository_data_not_deleted">Datové súbory nebudú vymazané</string>
+    <string name="dialog_forget_repository_keep_verification_history">Ponechať lokálnu históriu overovania</string>
+    <string name="dialog_forget_repository_delete_verification_history">Odstrániť lokálnu históriu overovania</string>
 
     <!-- ==================== DIALOG: FORGET STORAGE ==================== -->
 
@@ -386,10 +388,27 @@
     <!-- ==================== DIALOG: VERIFY CONTENTS ==================== -->
 
     <string name="dialog_verify_title">Overenie obsahu</string>
-    <string name="dialog_verify_info">Vaše súbory sa mohli zmeniť alebo poškodiť v čase, hoci všetko vyzerá v poriadku — napríklad v dôsledku tichých chýb disku (bit rot) alebo zásahu malvéru. Táto kontrola porovná každý súbor s jeho uloženým otlačkom, aby ste poškodenie odhalili včas.</string>
-    <string name="dialog_verify_files_to_check">Skontroluje sa %1$s súborov</string>
+    <string name="dialog_verify_mode_limitations">Pokračovanie môže znovu použiť nedávne úspešné kontroly po overení, že každý súbor existuje a má veľkosť podľa indexu. Táto rýchla kontrola nedokáže odhaliť poškodenie pri nezmenenej veľkosti; úplné overenie vyberte po nahradení kópie repozitára alebo pri podozrení na poškodenie.</string>
+    <string name="dialog_verify_estimated_checksum_reads">Odhadovaný počet kontrolných súčtov: %1$s súborov</string>
+    <string name="dialog_verify_mode_continue">Pokračovať v overovaní (%1$s kontrolných súčtov)</string>
+    <string name="dialog_verify_mode_continue_unavailable">Pokračovanie v overovaní (bez lokálnej histórie)</string>
+    <string name="dialog_verify_mode_full">Úplné overenie (%1$s kontrolných súčtov)</string>
+    <string name="dialog_verify_preservation_warning">Niektoré výsledky overenia sa nepodarilo uložiť (%1$s súborov).</string>
     <string name="dialog_verify_verified">Overených %1$s z %2$s</string>
+    <string name="dialog_verify_deeply_verified">Hĺbkovo overených %1$s z %2$s</string>
+    <string name="dialog_verify_quick_checked">Rýchlo skontrolovaných %1$s z %2$s</string>
     <string name="dialog_verify_failed">Zlyhalo %1$s z %2$s</string>
+    <string name="dialog_verify_not_yet_checked">Ešte neskontrolovaných %1$s z %2$s</string>
+    <string name="dialog_verify_completely_verified">Každý súbor bol úspešne hĺbkovo overený.</string>
+    <string name="dialog_verify_delete_cache">Odstrániť vyrovnávaciu pamäť overenia tohto zariadenia</string>
+    <string name="dialog_verify_delete_cache_title">Odstrániť vyrovnávaciu pamäť overenia?</string>
+    <string name="dialog_verify_delete_cache_confirmation">Odstráni sa lokálna história overovania tohto repozitára a zdieľaná história tohto zariadenia. Súbory repozitára ani história ostatných zariadení sa nezmenia.</string>
+    <string name="dialog_verify_delete_cache_deleting">Odstraňuje sa vyrovnávacia pamäť overenia…</string>
+    <string name="dialog_verify_delete_cache_result">Lokálna história: %1$s. Zdieľaná história: %2$s.</string>
+    <string name="dialog_verify_delete_cache_cleared">odstránená</string>
+    <string name="dialog_verify_delete_cache_failed">nepodarilo sa odstrániť</string>
+    <string name="dialog_verify_delete_cache_unavailable">nedostupná</string>
+    <string name="dialog_verify_delete_cache_blocked">Overovanie práve prebieha, preto sa vyrovnávacia pamäť neodstránila.</string>
     <string name="procedure_execute_verify">Vykonať overenie</string>
 
     <!-- ==================== DIALOG: INDEX UPDATE ==================== -->

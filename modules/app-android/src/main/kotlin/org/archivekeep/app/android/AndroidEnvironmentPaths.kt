@@ -14,4 +14,6 @@ class AndroidEnvironmentPaths(
     fun getRepositoryIndexMemoryDatastoreFile() = dataDir.resolve("repository_index_memory.preferences_pb")
 
     fun getConfigurationDatastoreFile() = dataDir.resolve("configuration.preferences_pb")
+
+    fun getVerificationHistoryDatabaseFile() = dataDir.resolve("verification-history.db")
 }

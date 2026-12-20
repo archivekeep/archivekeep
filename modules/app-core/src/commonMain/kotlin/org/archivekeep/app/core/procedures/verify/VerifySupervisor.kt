@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.StateFlow
 import org.archivekeep.app.core.procedures.utils.BaseJobState
 import org.archivekeep.app.core.procedures.utils.JobWrapper
 import org.archivekeep.files.performance.RepoPerformanceTracker
+import org.archivekeep.files.procedures.verify.VerificationMode
 import org.archivekeep.files.procedures.verify.VerifyContentsProcedure
 import org.archivekeep.files.procedures.verify.VerifyProgress
 import org.archivekeep.utils.loading.Loadable
@@ -14,6 +15,10 @@ interface VerifySupervisor {
     val currentJobFlow: StateFlow<JobWrapper<JobState>?>
 
     fun prepare(): Flow<Loadable<Preparation>>
+
+    fun invalidatePreparation()
+
+    suspend fun deleteVerificationCache(): VerificationCacheDeletionResult
 
     sealed interface State
 
@@ -27,6 +32,12 @@ interface VerifySupervisor {
 
     data class Preparation(
         val result: VerifyContentsProcedure.PreparationResult,
-        val launch: () -> Unit,
+        val launch: (VerificationMode) -> Unit,
     ) : State
+
+    data class VerificationCacheDeletionResult(
+        val localRecordsDeleted: Boolean,
+        val repositoryRecordsDeleted: Boolean?,
+        val verificationWasRunning: Boolean = false,
+    )
 }

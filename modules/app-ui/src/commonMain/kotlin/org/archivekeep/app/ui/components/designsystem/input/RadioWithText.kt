@@ -34,11 +34,13 @@ fun RadioWithText(
     ) {
         RadioButton(
             selected = selected,
+            enabled = enabled,
             onClick = null,
         )
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else 0.38f),
             modifier = Modifier.padding(start = 8.dp),
         )
     }
