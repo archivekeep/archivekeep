@@ -375,4 +375,9 @@
     <string name="googledrive_select_this_folder">Välj den här mappen</string>
     <string name="googledrive_cannot_open_browser">Webbläsaren kunde inte öppnas automatiskt. Kopiera och klistra in följande adress i webbläsaren:</string>
     <string name="googledrive_auth_url_label">URL för auktorisering</string>
+    <string name="device_name">Enhetsnamn</string>
+    <string name="device_name_explanation">Detta namn lagras på den här maskinen och delas via databaser till andra enheter för identifiering av åtgärder som utförs på dem.</string>
+    <string name="device_name_invalid">Ange ett namn på 1–64 tecken.</string>
+    <string name="device_name_update_failed">Kunde inte spara enhetsnamn: %1$s</string>
+    <string name="main_menu_settings">Inställningar …</string>
 </resources>
