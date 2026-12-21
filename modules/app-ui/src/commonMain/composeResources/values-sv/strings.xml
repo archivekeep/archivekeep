@@ -380,4 +380,26 @@
     <string name="device_name_invalid">Ange ett namn på 1–64 tecken.</string>
     <string name="device_name_update_failed">Kunde inte spara enhetsnamn: %1$s</string>
     <string name="main_menu_settings">Inställningar …</string>
+    <string name="dialog_forget_repository_keep_verification_history">Behåll lokal verifieringshistorik</string>
+    <string name="dialog_forget_repository_delete_verification_history">Radera lokal verifieringshistorik</string>
+    <string name="dialog_verify_mode_limitations">Fortsatt verifiering kan återanvända nyligen genomförda kontroller efter att ha bekräftat att varje fil finns och har sin indexerade storlek. Denna snabbkontroll kan inte upptäcka korruption av samma storlek; välj fullständig verifiering efter att ha ersatt eller misstänkt en kopia av arkivet.</string>
+    <string name="dialog_verify_estimated_checksum_reads">Uppskattad kontrollsummaläsning: %1$s filer</string>
+    <string name="dialog_verify_mode_continue">Fortsätt verifiering (%1$s kontrollsummor)</string>
+    <string name="dialog_verify_mode_continue_unavailable">Fortsätt verifiering (ingen lokal historik)</string>
+    <string name="dialog_verify_mode_full">Fullständig verifiering (%1$s kontrollsummor)</string>
+    <string name="dialog_verify_preservation_warning">Vissa verifieringsresultat kunde inte sparas (%1$s filer).</string>
+    <string name="dialog_verify_verified">Verifierade %1$s av %2$s</string>
+    <string name="dialog_verify_deeply_verified">Djupt verifierade %1$s av %2$s</string>
+    <string name="dialog_verify_quick_checked">Snabbkollade %1$s av %2$s</string>
+    <string name="dialog_verify_not_yet_checked">Inte ännu kontrollerade %1$s av %2$s</string>
+    <string name="dialog_verify_completely_verified">Varje fil verifierades grundligt och framgångsrikt.</string>
+    <string name="dialog_verify_delete_cache">Ta bort verifieringscache för den här maskinen</string>
+    <string name="dialog_verify_delete_cache_title">Ta bort verifieringscache?</string>
+    <string name="dialog_verify_delete_cache_confirmation">Detta tar bort den här databasens lokala verifieringshistorik och den här maskinens delade historik. Arkivfiler och historik för andra datorer påverkas inte.</string>
+    <string name="dialog_verify_delete_cache_deleting">Tar bort verifieringscache…</string>
+    <string name="dialog_verify_delete_cache_result">Lokal historik: %1$s. Delad historik: %2$s.</string>
+    <string name="dialog_verify_delete_cache_cleared">rensad</string>
+    <string name="dialog_verify_delete_cache_failed">kunde inte rensas</string>
+    <string name="dialog_verify_delete_cache_unavailable">otillgänglig</string>
+    <string name="dialog_verify_delete_cache_blocked">Verifieringen körs, så cachen raderades inte.</string>
 </resources>
