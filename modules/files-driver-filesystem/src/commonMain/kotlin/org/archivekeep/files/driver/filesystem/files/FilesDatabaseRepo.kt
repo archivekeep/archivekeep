@@ -353,8 +353,11 @@ class FilesDatabaseRepo private constructor(
             override val checksumSha256 = checksum
 
             override suspend fun add(reindex: Boolean) {
-                performanceTracker.measure(DatabaseIndexStoreOperationIds.STORE_FILE) {
-                    indexStore.storeFile(path, size, lastModified, checksum, reindex = reindex)
+                withContext(ioDispatcher) {
+                    performanceTracker.measure(DatabaseIndexStoreOperationIds.STORE_FILE) {
+                        indexStore.storeFile(path, size, lastModified, checksum, reindex = reindex)
+                    }
+                    lockFile(fullPath)
                 }
             }
         }
@@ -367,6 +370,7 @@ class FilesDatabaseRepo private constructor(
             throw NotRegularFilePath(fullPath.toString())
         }
 
+        unlockFile(fullPath)
         fullPath.deleteExisting()
         indexStore.remove(filename)
     }
@@ -525,6 +529,7 @@ class FilesDatabaseRepo private constructor(
                         dropIncomingFile = true,
                     )
                 }
+                lockFile(dstPath)
             } finally {
                 withContext(NonCancellable) {
                     inProgressHandler.onEnd(dstPath)

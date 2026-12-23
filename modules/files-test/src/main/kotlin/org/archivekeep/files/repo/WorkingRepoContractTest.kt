@@ -9,6 +9,7 @@ import org.archivekeep.files.api.repository.LocalRepo
 import org.archivekeep.files.api.repository.operations.StatusOperation
 import org.archivekeep.files.eventuallyShouldBeLoadedAndValueShouldBe
 import org.archivekeep.files.flowToInputStream
+import org.archivekeep.files.quickSave
 import org.archivekeep.files.testContents01
 import org.archivekeep.files.testContents01InitialWorkingStatus
 import org.archivekeep.files.utils.GenericTestScope
@@ -17,6 +18,8 @@ import org.archivekeep.files.withContentsFrom
 import org.archivekeep.utils.loading.Loadable
 import org.archivekeep.utils.loading.stateIn
 import org.junit.jupiter.api.RepeatedTest
+import org.junit.jupiter.api.Test
+import kotlin.test.assertFalse
 
 @OptIn(ExperimentalStdlibApi::class)
 abstract class WorkingRepoContractTest<T : LocalRepo> {
@@ -46,6 +49,8 @@ abstract class WorkingRepoContractTest<T : LocalRepo> {
 
         fun fileExists(filename: String): Boolean
 
+        fun fileCanWrite(filename: String): Boolean
+
         fun directoryExists(dirPath: String): Boolean
     }
 
@@ -54,6 +59,31 @@ abstract class WorkingRepoContractTest<T : LocalRepo> {
     // TODO: `save should not overwrite existing UNCOMMITTED file`
 
     // TODO: `move should not overwrite existing UNCOMMITTED file`
+
+    @Test
+    fun `add locks indexed file`() =
+        runTest {
+            val testRepo = createNew()
+            val repoAccessor = testRepo.open(this@runTest, getDispatcher())
+            testRepo.createUncommittedFile("locked.txt", "CONTENTS".toByteArray())
+
+            repoAccessor.add("locked.txt")
+
+            assertFalse(testRepo.fileCanWrite("locked.txt"))
+            repoAccessor.close()
+        }
+
+    @Test
+    fun `save locks stored file`() =
+        runTest {
+            val testRepo = createNew()
+            val repoAccessor = testRepo.open(this@runTest, getDispatcher())
+
+            repoAccessor.quickSave("locked.txt", "CONTENTS")
+
+            assertFalse(testRepo.fileCanWrite("locked.txt"))
+            repoAccessor.close()
+        }
 
     @RepeatedTest(4)
     fun `local index loads and updates after save`() =

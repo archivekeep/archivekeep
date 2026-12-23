@@ -26,8 +26,8 @@ class FileReindexProcedureTest {
                 .create(archiveDir.toPath(), this@runBlockingTest.backgroundScope.coroutineContext.job)
                 .withContentsFrom(testContents01)
 
-        archiveDir.resolve("A/02.txt").writeText("new content")
-        archiveDir.resolve("B/03.txt").writeText("new content 2")
+        archiveDir.resolve("A/02.txt").makeWritableForTest().writeText("new content")
+        archiveDir.resolve("B/03.txt").makeWritableForTest().writeText("new content 2")
 
         eventually(1.seconds) {
             repo.localIndex.firstLoadedOrFailure().modifiedIndexedFiles shouldBe listOf("A/02.txt", "B/03.txt")
@@ -57,8 +57,8 @@ class FileReindexProcedureTest {
                 .create(archiveDir.toPath(), this@runBlockingTest.backgroundScope.coroutineContext.job)
                 .withContentsFrom(testContents01)
 
-        archiveDir.resolve("A/02.txt").writeText("new content")
-        archiveDir.resolve("B/03.txt").writeText("new content 2")
+        archiveDir.resolve("A/02.txt").makeWritableForTest().writeText("new content")
+        archiveDir.resolve("B/03.txt").makeWritableForTest().writeText("new content 2")
 
         eventually(1.seconds) {
             repo.localIndex.firstLoadedOrFailure().modifiedIndexedFiles shouldBe listOf("A/02.txt", "B/03.txt")
@@ -77,5 +77,10 @@ class FileReindexProcedureTest {
         eventually(1.seconds) {
             repo.localIndex.firstLoadedOrFailure().modifiedIndexedFiles shouldBe listOf("B/03.txt")
         }
+    }
+
+    private fun File.makeWritableForTest(): File {
+        check(setWritable(true)) { "Could not make $this writable for test modification" }
+        return this
     }
 }

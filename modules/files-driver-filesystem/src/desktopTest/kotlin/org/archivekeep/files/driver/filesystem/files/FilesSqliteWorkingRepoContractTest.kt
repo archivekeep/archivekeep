@@ -59,6 +59,7 @@ class FilesSqliteWorkingRepoContractTest : WorkingRepoContractTest<FilesDatabase
                 preserveTimestamp: Boolean,
             ) {
                 val file = path.resolve(filename)
+                file.toFile().setWritable(true)
                 file.outputStream().use { it.write(bytes) }
 
                 if (!preserveTimestamp) {
@@ -73,7 +74,9 @@ class FilesSqliteWorkingRepoContractTest : WorkingRepoContractTest<FilesDatabase
             }
 
             override fun deleteFile(filename: String) {
-                path.resolve(filename).deleteIfExists()
+                val file = path.resolve(filename)
+                file.toFile().setWritable(true)
+                file.deleteIfExists()
             }
 
             override fun setFileTimestamp(
@@ -84,6 +87,8 @@ class FilesSqliteWorkingRepoContractTest : WorkingRepoContractTest<FilesDatabase
             }
 
             override fun fileExists(filename: String): Boolean = path.resolve(filename).exists()
+
+            override fun fileCanWrite(filename: String): Boolean = path.resolve(filename).toFile().canWrite()
 
             override fun directoryExists(dirPath: String): Boolean = path.resolve(dirPath).isDirectory()
         }

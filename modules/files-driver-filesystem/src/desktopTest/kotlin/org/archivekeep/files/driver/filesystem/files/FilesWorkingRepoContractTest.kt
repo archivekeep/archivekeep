@@ -59,18 +59,19 @@ class FilesWorkingRepoContractTest : WorkingRepoContractTest<FilesRepo>() {
                 bytes: ByteArray,
                 preserveTimestamp: Boolean,
             ) {
+                val file = path.resolve(filename)
+                file.toFile().setWritable(true)
                 val oldTimestamp = if (preserveTimestamp) path.getLastModifiedTime() else null
 
-                path
-                    .resolve(filename)
-                    .outputStream()
-                    .use { it.write(bytes) }
+                file.outputStream().use { it.write(bytes) }
 
                 oldTimestamp?.let { path.setLastModifiedTime(oldTimestamp) }
             }
 
             override fun deleteFile(filename: String) {
-                path.resolve(filename).deleteIfExists()
+                val file = path.resolve(filename)
+                file.toFile().setWritable(true)
+                file.deleteIfExists()
             }
 
             override fun setFileTimestamp(
@@ -81,6 +82,8 @@ class FilesWorkingRepoContractTest : WorkingRepoContractTest<FilesRepo>() {
             }
 
             override fun fileExists(filename: String): Boolean = path.resolve(filename).exists()
+
+            override fun fileCanWrite(filename: String): Boolean = path.resolve(filename).toFile().canWrite()
 
             override fun directoryExists(dirPath: String): Boolean = path.resolve(dirPath).isDirectory()
         }

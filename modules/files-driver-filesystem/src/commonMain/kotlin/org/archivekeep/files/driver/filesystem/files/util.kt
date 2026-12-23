@@ -2,6 +2,7 @@ package org.archivekeep.files.driver.filesystem.files
 
 import org.archivekeep.files.api.exceptions.MaliciousPath
 import org.archivekeep.files.api.exceptions.NotNormalizedPath
+import java.io.IOException
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.security.MessageDigest
@@ -49,6 +50,18 @@ internal fun computeChecksum(path: Path): String {
     val digest = md.digest()
 
     return digest.joinToString("") { "%02x".format(it) }
+}
+
+internal fun lockFile(path: Path) {
+    if (!path.toFile().setReadOnly()) {
+        throw IOException("Could not lock file: $path")
+    }
+}
+
+internal fun unlockFile(path: Path) {
+    if (!path.toFile().setWritable(true)) {
+        throw IOException("Could not unlock file: $path")
+    }
 }
 
 internal fun removeEmptyParentDirectories(

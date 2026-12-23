@@ -40,7 +40,9 @@ import org.archivekeep.files.crypto.file.writeCryptoStream
 import org.archivekeep.files.crypto.verifyingStreamViaBackgroundCoroutine
 import org.archivekeep.files.driver.filesystem.FileBasedRepositoryKnownDevices
 import org.archivekeep.files.driver.filesystem.FileBasedRepositoryMetadataStore
+import org.archivekeep.files.driver.filesystem.files.lockFile
 import org.archivekeep.files.driver.filesystem.files.safeSubPath
+import org.archivekeep.files.driver.filesystem.files.unlockFile
 import org.archivekeep.files.performance.RepoPerformanceTracker
 import org.archivekeep.utils.coroutines.InProgressHandler
 import org.archivekeep.utils.coroutines.flowScopedToThisJob
@@ -262,6 +264,7 @@ class EncryptedFileSystemRepository private constructor(
                 }
 
                 moveTmpToDestination(dstTmpFilePath, dstPath)
+                lockFile(dstPath)
 
                 cleanup.cancel()
             } finally {
@@ -283,6 +286,7 @@ class EncryptedFileSystemRepository private constructor(
             throw FileDoesntExist(filename)
         }
 
+        unlockFile(dstPath)
         dstPath.deleteExisting()
     }
 

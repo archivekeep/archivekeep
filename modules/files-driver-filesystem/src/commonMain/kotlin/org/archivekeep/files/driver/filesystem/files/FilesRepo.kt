@@ -190,7 +190,10 @@ class FilesRepo(
             override val checksumSha256 = checksum
 
             override suspend fun add(reindex: Boolean) {
-                indexStore.storeFileChecksum(path, checksum)
+                withContext(ioDispatcher) {
+                    indexStore.storeFileChecksum(path, checksum)
+                    lockFile(fullPath)
+                }
             }
         }
     }
@@ -202,6 +205,7 @@ class FilesRepo(
             throw NotRegularFilePath(fullPath.toString())
         }
 
+        unlockFile(fullPath)
         fullPath.deleteExisting()
         indexStore.remove(filename)
     }
@@ -313,6 +317,7 @@ class FilesRepo(
                 moveTmpToDestination(dstTmpFilePath, dstPath)
 
                 indexStore.storeChecksumForSave(cleanup, filename, info.checksumSha256)
+                lockFile(dstPath)
 
                 cleanup.cancel()
             } finally {

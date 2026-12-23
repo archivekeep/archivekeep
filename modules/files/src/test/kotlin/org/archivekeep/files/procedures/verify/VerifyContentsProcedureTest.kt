@@ -33,8 +33,8 @@ class VerifyContentsProcedureTest {
                 .withContentsFrom(testContents01)
 
         // Corrupt some files by changing their content
-        archiveDir.resolve("A/01.txt").writeText("corrupted content")
-        archiveDir.resolve("B/03.txt").writeText("tampered data")
+        archiveDir.resolve("A/01.txt").makeWritableForTest().writeText("corrupted content")
+        archiveDir.resolve("B/03.txt").makeWritableForTest().writeText("tampered data")
 
         val preparation =
             VerifyContentsProcedure()
@@ -96,6 +96,7 @@ class VerifyContentsProcedureTest {
         val fileA = archiveDir.resolve("A/01.txt")
 
         // Original content is "A/01.txt" (8 bytes). Replace with different 8-byte content.
+        fileA.makeWritableForTest()
         fileA.writeTextKeepTimestamp("CORRUPT!") // also 8 bytes
 
         val preparation =
@@ -126,6 +127,7 @@ class VerifyContentsProcedureTest {
         val fileB = archiveDir.resolve("B/03.txt")
 
         // Original content is "B/03.txt" (8 bytes). Replace with longer content.
+        fileB.makeWritableForTest()
         fileB.writeTextKeepTimestamp("This file has been tampered with by an attacker")
 
         val preparation =
@@ -184,6 +186,7 @@ class VerifyContentsProcedureTest {
         val continuePreparation = preparation(repo, registrationKey, actor, localRecords)
         continuePreparation.continueChecksumCount shouldBe 0
 
+        archiveDir.resolve("A/01.txt").makeWritableForTest()
         archiveDir.resolve("A/01.txt").writeTextKeepTimestamp("CORRUPT!")
         val continueTracker = VerifyProgressTrackerInMemory()
         continuePreparation.execute(repo, VerificationMode.CONTINUE, null, progressTrackers = arrayOf(continueTracker))
@@ -330,10 +333,12 @@ class VerifyContentsProcedureTest {
         val actor = ActorReference.device("device-1")
         val registrationKey = "filesystem:test"
 
+        archiveDir.resolve("A/01.txt").makeWritableForTest()
         archiveDir.resolve("A/01.txt").writeText("CORRUPT!")
         preparation(repo, registrationKey, actor, localRecords)
             .execute(repo, VerificationMode.CONTINUE)
 
+        archiveDir.resolve("A/01.txt").makeWritableForTest()
         archiveDir.resolve("A/01.txt").writeText("A/01.txt")
         val continuePreparation = preparation(repo, registrationKey, actor, localRecords)
         val tracker =
@@ -433,6 +438,11 @@ class VerifyContentsProcedureTest {
             .filterIsInstance<Loadable.Loaded<VerifyContentsProcedure.PreparationResult>>()
             .first()
             .value
+
+    private fun File.makeWritableForTest(): File {
+        check(setWritable(true)) { "Could not make $this writable for test modification" }
+        return this
+    }
 
     private fun withIndex(
         repo: LocalRepo,
