@@ -1,37 +1,37 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 kotlinx-coroutines = "1.11.0"
 appauth = "0.11.1"
 
-compose = "1.12.2"
-material3 = "1.12.0-alpha03"
+compose = "1.13.0"
+material3 = "1.13.0"
 
-metro = "1.5.2"
+metro = "1.6.1"
 
-grpc = "1.85.1"
+grpc = "1.86.0"
 grpc-kotlin = "1.5.0"
 ksp = "2.3.7"
-oshi = "7.7.3"
+oshi = "7.9.0"
 picocli = "4.7.7"
 kotlinx-protobuf = "0.7.0-beta.1"
 protobuf = "0.10.1"
-protobuf-kotlin = "4.36.2"
+protobuf-kotlin = "4.37.1"
 room = "2.8.5"
 sqlite = "2.7.1"
 rocksdb-multiplatform = "10.4.2"
 svg2ico = "2.6"
 
-ktlint = "14.2.0"
+ktlint = "15.0.1"
 junit-jupiter = "6.1.3"
 
-kotest = "6.2.6"
+kotest = "6.3.0"
 
 [libraries]
 kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
-kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version = "1.11.0" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version = "1.13.0" }
 
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-filekit = { group = "io.github.vinceglb", name = "filekit-compose", version = "0.8.8" }
@@ -64,10 +64,10 @@ s3-sdk = { group = "aws.sdk.kotlin", name = "s3", version = "1.9.32" }
 s3-mock = { group = "com.adobe.testing", name = "s3mock", version = "4.12.4" }
 s3-mock-testcontainers = { group = "com.adobe.testing", name = "s3mock-testcontainers", version = "4.12.4" }
 google-drive-sdk = { group = "com.google.apis", name = "google-api-services-drive", version = "v3-rev20261023-2.9.2" }
-google-auth-oauth2 = { group = "com.google.auth", name = "google-auth-library-oauth2-http", version = "1.39.0" }
-google-oauth-client-java6 = { group = "com.google.oauth-client", name = "google-oauth-client-java6", version = "1.39.0" }
-google-oauth-client-jetty = { group = "com.google.oauth-client", name = "google-oauth-client-jetty", version = "1.39.0" }
-google-api-client = { group = "com.google.api-client", name = "google-api-client", version = "2.7.2" }
+google-auth-oauth2 = { group = "com.google.auth", name = "google-auth-library-oauth2-http", version = "1.61.0" }
+google-oauth-client-java6 = { group = "com.google.oauth-client", name = "google-oauth-client-java6", version = "1.40.0" }
+google-oauth-client-jetty = { group = "com.google.oauth-client", name = "google-oauth-client-jetty", version = "1.40.0" }
+google-api-client = { group = "com.google.api-client", name = "google-api-client", version = "2.9.2" }
 
 testcontainers-junit-jupiter = { group = "org.testcontainers", name = "junit-jupiter", version = "1.21.4" }
 
@@ -85,9 +85,9 @@ guava-android = { group = "com.google.guava", name = "guava", version = "33.8.0-
 jcip-annotations = { group = "net.jcip", name = "jcip-annotations", version = "1.0" }
 apache-tomcat-annotations = { group = "org.apache.tomcat", name = "annotations-api", version = "6.0.53" }
 
-jose-jwt = { group = "com.nimbusds", name = "nimbus-jose-jwt", version = "10.10" }
+jose-jwt = { group = "com.nimbusds", name = "nimbus-jose-jwt", version = "10.11.1" }
 
-kfswatch = { group = "io.github.irgaly.kfswatch", name = "kfswatch", version = "1.5.0" }
+kfswatch = { group = "io.github.irgaly.kfswatch", name = "kfswatch", version = "1.5.2" }
 rocksdb-multiplatform = { group = "io.maryk.rocksdb", name = "rocksdb-multiplatform", version.ref = "rocksdb-multiplatform" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
 
@@ -101,13 +101,13 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
-android-application = { id = "com.android.application", version = "9.1.1" }
+android-application = { id = "com.android.application", version = "9.3.3" }
 
 asciidoctor = { id = "org.asciidoctor.jvm.convert", version = "4.0.5" }
 
 compose = { id = "org.jetbrains.compose", version.ref = "compose" }
 
-flatpak-gradle-generator = { id = "io.github.jwharm.flatpak-gradle-generator", version = "1.8.0" }
+flatpak-gradle-generator = { id = "io.github.jwharm.flatpak-gradle-generator", version = "1.9.0" }
 
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 

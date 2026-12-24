@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
@@ -214,7 +213,6 @@ class AddRemoteRepositoryDialog : Dialog {
         }
     }
 
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun render(onClose: () -> Unit) {
         val appServices = LocalApplicationServices.current
