@@ -110,4 +110,25 @@
     <string name="dialog_repo_details_type">Tüüp</string>
     <string name="dialog_repo_details_name">Nimi</string>
     <string name="dialog_add_remote_tab_other">Muu</string>
+    <string name="common_copy_from">kopeeri asukohast</string>
+    <string name="common_copy_to">kopeeri asukohta</string>
+    <string name="common_in">asukohas</string>
+    <string name="common_autoscroll">Automaatne kerimine</string>
+    <string name="home_card_status_unavailable">Olek pole saadaval: %1$s</string>
+    <string name="home_storage_unnamed">Ilma nimeta andmeruum</string>
+    <string name="home_storages_list_empty">Siin pole mitte midagi…</string>
+    <string name="home_non_local_archives_empty">Tühi</string>
+    <string name="home_archive_no_repositories">Pole ühtegi seotud hoidlat…</string>
+    <string name="home_archive_no_actions">Pole saadava tegevusi.</string>
+    <string name="home_archive_copies_out_of_sync">Koopiad pole sünkroonis.</string>
+    <string name="home_archives_list_empty">siin pole mitte midagi…</string>
+    <string name="onboarding_remote_button_remote">Lisa kaugandmeruum…</string>
+    <string name="onboarding_remote_button_filesystem">Lisa väline andmeruum…</string>
+    <string name="main_menu">Põhimenüü</string>
+    <string name="main_menu_add_file_repository">Lisa fail hoidlasse…</string>
+    <string name="main_menu_add_remote_repository">Lisa kaughoidla…</string>
+    <string name="storage_dropdown_set_name">Määratle nimi</string>
+    <string name="storage_dropdown_mark_as_local">Märgi kohalikuks</string>
+    <string name="storage_dropdown_mark_as_external">Märgi väliseks</string>
+    <string name="storage_not_found">Andmeruumi ei leidu</string>
 </resources>
